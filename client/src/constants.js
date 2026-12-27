@@ -3,6 +3,7 @@ export const CONTEXT_TITLES = {
   business: 'המשימות העסקיות שלי',
   personal: 'המשימות האישיות שלי',
 };
+export const VIEWS = { list: 'רשימה', board: 'לוח' };
 export const PRIORITIES = { high: 'גבוהה', medium: 'בינונית', low: 'נמוכה' };
 export const STATUSES = { todo: 'לביצוע', in_progress: 'בתהליך', done: 'הושלם' };
 

@@ -1,9 +1,10 @@
-import { CONTEXTS } from '../constants.js';
+import { CONTEXTS, VIEWS } from '../constants.js';
 import { isValidTask } from '../utils/validation.js';
 
 const DATA_KEY = 'taskboard.data';
 const BACKUP_KEY = 'taskboard.backup';
 const CONTEXT_KEY = 'taskboard.activeContext';
+const VIEW_KEY = 'taskboard.view';
 const VERSION = 1;
 
 function parse(raw) {
@@ -40,19 +41,25 @@ export function saveTasks(tasks) {
   localStorage.setItem(DATA_KEY, JSON.stringify({ version: VERSION, tasks }));
 }
 
-export function loadActiveContext() {
+function loadChoice(key, options, fallback) {
   try {
-    const context = localStorage.getItem(CONTEXT_KEY);
-    return Object.hasOwn(CONTEXTS, context) ? context : 'business';
+    const value = localStorage.getItem(key);
+    return Object.hasOwn(options, value) ? value : fallback;
   } catch {
-    return 'business';
+    return fallback;
   }
 }
 
-export function saveActiveContext(context) {
+function saveChoice(key, value) {
   try {
-    localStorage.setItem(CONTEXT_KEY, context);
+    localStorage.setItem(key, value);
   } catch {
     // Only a convenience: the switch still works for this visit.
   }
 }
+
+export const loadActiveContext = () => loadChoice(CONTEXT_KEY, CONTEXTS, 'business');
+export const saveActiveContext = (context) => saveChoice(CONTEXT_KEY, context);
+
+export const loadView = () => loadChoice(VIEW_KEY, VIEWS, 'list');
+export const saveView = (view) => saveChoice(VIEW_KEY, view);

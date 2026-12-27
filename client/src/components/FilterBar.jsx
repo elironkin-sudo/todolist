@@ -1,10 +1,10 @@
 import { DUE_FILTERS, PRIORITY_FILTERS, SORTS, STATUS_FILTERS } from '../constants.js';
 import SelectField from './SelectField.jsx';
 
-export default function FilterBar({ filters, onChange, sort, onSortChange, onClear }) {
+export default function FilterBar({ filters, onChange, showStatus, sort, onSortChange, onClear }) {
   const set = (key) => (value) => onChange({ ...filters, [key]: value });
   return (
-    <section className="card filters" aria-label="סינון ומיון">
+    <section className={showStatus ? 'card filters' : 'card filters no-status'} aria-label="סינון ומיון">
       <div className="field">
         <label htmlFor="search">חיפוש</label>
         <input
@@ -15,7 +15,9 @@ export default function FilterBar({ filters, onChange, sort, onSortChange, onCle
           onChange={(e) => set('search')(e.target.value)}
         />
       </div>
-      <SelectField label="סטטוס" options={STATUS_FILTERS} value={filters.status} onChange={set('status')} />
+      {showStatus && (
+        <SelectField label="סטטוס" options={STATUS_FILTERS} value={filters.status} onChange={set('status')} />
+      )}
       <SelectField label="עדיפות" options={PRIORITY_FILTERS} value={filters.priority} onChange={set('priority')} />
       <SelectField label="תאריך יעד" options={DUE_FILTERS} value={filters.due} onChange={set('due')} />
       <SelectField label="מיון" options={SORTS} value={sort} onChange={onSortChange} />

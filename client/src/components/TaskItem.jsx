@@ -1,6 +1,7 @@
 import { useRef } from 'react';
-import { PRIORITIES, STATUSES } from '../constants.js';
+import { PRIORITIES } from '../constants.js';
 import { formatDate, isOverdue } from '../utils/dates.js';
+import StatusSelect from './StatusSelect.jsx';
 
 export default function TaskItem({ task, today, onOpen, onStatusChange }) {
   const titleRef = useRef(null);
@@ -30,18 +31,7 @@ export default function TaskItem({ task, today, onOpen, onStatusChange }) {
         {overdue && <span className="overdue-label">באיחור</span>}
       </td>
       <td role="cell" className="cell-status">
-        <select
-          aria-label={`סטטוס: ${task.title}`}
-          data-status={task.status}
-          value={task.status}
-          onChange={(e) => onStatusChange(task, e.target.value)}
-        >
-          {Object.entries(STATUSES).map(([key, label]) => (
-            <option key={key} value={key}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <StatusSelect task={task} onChange={onStatusChange} />
       </td>
     </tr>
   );
